@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minha Lista de Tarefas</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <header class="topo">
+    <div class="topo-conteudo">
+      <span class="marca">✓ Organiza</span>
+      <span class="subtitulo">Um passo de cada vez.</span>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="introducao">
+      <p class="data" id="data-atual"></p>
+      <h1>Minha lista de tarefas</h1>
+      <p class="descricao">Organize seu dia e acompanhe seu progresso.</p>
+    </section>
+
+    <section class="painel">
+      <div class="resumo">
+        <div><strong id="total-tarefas">0</strong><span>Total</span></div>
+        <div><strong id="pendentes">0</strong><span>Pendentes</span></div>
+        <div><strong id="concluidas">0</strong><span>Concluídas</span></div>
+      </div>
+
+      <div class="barra-progresso">
+        <div id="progresso"></div>
+      </div>
+      <p class="texto-progresso" id="texto-progresso">0% concluído</p>
+    </section>
+
+    <section class="adicionar">
+      <h2>Adicionar tarefa</h2>
+
+      <form id="form-tarefa">
+        <label class="sr-only" for="entrada-tarefa">Digite uma tarefa</label>
+        <input
+          id="entrada-tarefa"
+          type="text"
+          maxlength="100"
+          placeholder="O que você precisa fazer?"
+          required
+        >
+        <button type="submit">Adicionar</button>
+      </form>
+
+      <p class="mensagem" id="mensagem" role="status"></p>
+    </section>
+
+    <section class="lista">
+      <div class="lista-cabecalho">
+        <h2>Suas tarefas</h2>
+        <button type="button" class="limpar" id="limpar-concluidas">
+          Limpar concluídas
+        </button>
+      </div>
+
+      <nav class="filtros" aria-label="Filtrar tarefas">
+        <button type="button" class="filtro ativo" data-filtro="todas">
+          Todas
+        </button>
+        <button type="button" class="filtro" data-filtro="pendentes">
+          Pendentes
+        </button>
+        <button type="button" class="filtro" data-filtro="concluidas">
+          Concluídas
+        </button>
+      </nav>
+
+      <ul id="lista-tarefas" class="itens"></ul>
+      <p id="vazio" class="vazio">
+        Nenhuma tarefa por aqui. Adicione a primeira!
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Feito para ajudar você a organizar sua rotina.</p>
+  </footer>
+
+</body>
+</html>
